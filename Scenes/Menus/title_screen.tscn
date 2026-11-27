@@ -17,3 +17,4 @@ main_menu = NodePath("CanvasLayer/MainMenu")
 
 [node name="MainMenu" parent="CanvasLayer" unique_id=1482010316 node_paths=PackedStringArray("settings_menu") instance=ExtResource("3_h2gy2")]
 settings_menu = NodePath("../SettingsMenu")
+next_scene = "uid://cj6j1gwndw0nq"

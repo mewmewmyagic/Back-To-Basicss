@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://dq4jj7dby0ox5"]
+
+[ext_resource type="Script" uid="uid://bg4shu6gaj2o0" path="res://Scenes/Player/platformer.gd" id="1_516ur"]
+[ext_resource type="Script" uid="uid://bkbo8yi2v85h6" path="res://Scenes/Player/Statemachine/state_machine.gd" id="2_y600n"]
+[ext_resource type="Script" uid="uid://svd3j6ajqlv3" path="res://Scenes/Player/Statemachine/platformer_state/idle_state.gd" id="3_2uj6m"]
+[ext_resource type="Script" uid="uid://bqkos78vp8kts" path="res://Scenes/Player/Statemachine/platformer_state/grounded_state.gd" id="3_47ou5"]
+[ext_resource type="Script" uid="uid://duaieqiw7umpc" path="res://Scenes/Player/Statemachine/platformer_state/walking_state.gd" id="4_5eoww"]
+[ext_resource type="Script" uid="uid://bhm75cqg5d3bf" path="res://Scenes/Player/Statemachine/platformer_state/running.gd" id="5_3gnab"]
+[ext_resource type="Script" uid="uid://dgkekxodmeo60" path="res://Scenes/Player/Statemachine/platformer_state/jumping_state.gd" id="6_opkb4"]
+[ext_resource type="Script" uid="uid://dj7yaruj6wuoy" path="res://Scenes/Player/Statemachine/platformer_state/falling_state.gd" id="7_y600n"]
+[ext_resource type="Script" uid="uid://dy7y58nxu2icv" path="res://Scenes/Player/Statemachine/platformer_state/wall_state.gd" id="8_3gnab"]
+[ext_resource type="Script" uid="uid://cd3hb1u8xg7wy" path="res://Scenes/Player/Statemachine/platformer_state/wall_idle_state.gd" id="8_ebsb5"]
+[ext_resource type="Script" uid="uid://bxg5yecclvp2x" path="res://Scenes/Player/Statemachine/platformer_state/airborne_state.gd" id="8_ii0fn"]
+[ext_resource type="Script" uid="uid://bh4dcplm25e75" path="res://Scenes/Player/Statemachine/platformer_state/wall_climbing_state.gd" id="9_goxu8"]
+[ext_resource type="Script" uid="uid://dnwihyjsn7gdo" path="res://Scenes/Player/Statemachine/platformer_state/dashing_state.gd" id="11_2gxun"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="14_3tseh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_crx7y"]
+radius = 7.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_crx7y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3tseh")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3tseh")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3tseh")
+}],
+"loop": 0,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3tseh")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3tseh")
+}],
+"loop": 0,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_3tseh")
+}],
+"loop": 0,
+"name": &"wall",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1730178925 node_paths=PackedStringArray("wall_ray", "sprite")]
+script = ExtResource("1_516ur")
+walk_speed = 250.0
+run_speed = 500.0
+accel = 1000.0
+deaccel = 1500.0
+jump_velocity = 500.0
+dash_velocity = 500.0
+wall_ray = NodePath("RayCast2D")
+sprite = NodePath("AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=976185401]
+shape = SubResource("CapsuleShape2D_crx7y")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1046475250 node_paths=PackedStringArray("initial_state", "character_body")]
+script = ExtResource("2_y600n")
+initial_state = NodePath("GroundedState/IdleState")
+character_body = NodePath("..")
+
+[node name="GroundedState" type="Node" parent="StateMachine" unique_id=1708285373 node_paths=PackedStringArray("initial_substate")]
+script = ExtResource("3_47ou5")
+initial_substate = NodePath("IdleState")
+
+[node name="IdleState" type="Node" parent="StateMachine/GroundedState" unique_id=1387039519]
+script = ExtResource("3_2uj6m")
+
+[node name="WalkingState" type="Node" parent="StateMachine/GroundedState" unique_id=543696248]
+script = ExtResource("4_5eoww")
+
+[node name="RunningState" type="Node" parent="StateMachine/GroundedState" unique_id=1194137263]
+script = ExtResource("5_3gnab")
+
+[node name="WallState" type="Node" parent="StateMachine" unique_id=387163130 node_paths=PackedStringArray("initial_substate")]
+script = ExtResource("8_3gnab")
+initial_substate = NodePath("WallIdleState")
+
+[node name="WallIdleState" type="Node" parent="StateMachine/WallState" unique_id=402648956]
+script = ExtResource("8_ebsb5")
+
+[node name="WallClimbingState" type="Node" parent="StateMachine/WallState" unique_id=229580043]
+script = ExtResource("9_goxu8")
+
+[node name="AirborneState" type="Node" parent="StateMachine" unique_id=1184110349 node_paths=PackedStringArray("initial_substate")]
+script = ExtResource("8_ii0fn")
+initial_substate = NodePath("FallingState")
+
+[node name="FallingState" type="Node" parent="StateMachine/AirborneState" unique_id=762495306]
+script = ExtResource("7_y600n")
+
+[node name="JumpingState" type="Node" parent="StateMachine/AirborneState" unique_id=664364365]
+script = ExtResource("6_opkb4")
+
+[node name="WallJumpState" type="Node" parent="StateMachine/AirborneState" unique_id=993731134]
+script = ExtResource("6_opkb4")
+
+[node name="DashingState" type="Node" parent="StateMachine" unique_id=262032757]
+script = ExtResource("11_2gxun")
+
+[node name="WeaponController" type="Marker2D" parent="." unique_id=22691355]
+
+[node name="DebugLabel" type="Label" parent="." unique_id=153117878]
+offset_left = -20.0
+offset_top = -43.0
+offset_right = 20.0
+offset_bottom = -20.0
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=496383929]
+position = Vector2(0, -8)
+target_position = Vector2(8, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1820248145]
+scale = Vector2(0.075, 0.075)
+sprite_frames = SubResource("SpriteFrames_crx7y")
+animation = &"dash"

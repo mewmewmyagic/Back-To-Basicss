@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cj6j1gwndw0nq"]
+
+[ext_resource type="Script" uid="uid://mhaq6488t30q" path="res://Scripts/camera.gd" id="1_4dpyx"]
+[ext_resource type="PackedScene" uid="uid://dq4jj7dby0ox5" path="res://Scenes/Player/platformer_player.tscn" id="2_3mqfk"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_crx7y"]
+
+[node name="Level1" type="Node" unique_id=472582542]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=217615337 node_paths=PackedStringArray("target")]
+script = ExtResource("1_4dpyx")
+target = NodePath("../CharacterBody2D")
+
+[node name="CharacterBody2D" parent="." unique_id=1730178925 instance=ExtResource("2_3mqfk")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=586441327]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1357852125]
+position = Vector2(-1, 359)
+shape = SubResource("WorldBoundaryShape2D_crx7y")
