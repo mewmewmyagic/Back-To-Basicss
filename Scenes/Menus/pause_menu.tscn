@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bv6cwlfnjyhhq"]
+
+[ext_resource type="Script" uid="uid://cf25efmel1a0o" path="res://SomeBS/Scripts/Menus/pause_menu.gd" id="1_as6yf"]
+
+[node name="PauseMenu" type="Control" unique_id=137189048 node_paths=PackedStringArray("resume_button", "settings_button", "main_menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_as6yf")
+resume_button = NodePath("CenterContainer/VBoxContainer/Resume")
+settings_button = NodePath("CenterContainer/VBoxContainer/Settings")
+main_menu_button = NodePath("CenterContainer/VBoxContainer/MainMenu")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=108068415]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=628828095]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1591958388]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1491359833]
+layout_mode = 2
+text = "Resume"
+
+[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1863251]
+layout_mode = 2
+text = "Settings"
+
+[node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1637467954]
+layout_mode = 2
+text = "Main Menu"

@@ -13,12 +13,12 @@ func _ready() -> void:
 		add_child(p)
 		players.append(p)
 			
-func play(name: String):
-	if not sounds.has(name):
-		push_error("sound effect '%s' doesnt exist", % name)
+func play(sfx_name: String):
+	if not sounds.has(sfx_name):
+		push_error("sound effect '%s' doesnt exist", % afx_name)
 		return
 	for p in players:
 		if not p.playing:
-			p.stream = sounds[name]
+			p.stream = sounds[sfx_name]
 			p.pitch_scale = randf_range(0.9, 1.1)
 			p.play()
