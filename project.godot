@@ -11,8 +11,16 @@ config_version=5
 [application]
 
 config/name="New Game Project"
+run/main_scene="uid://c1ibesqhuqur6"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+MusicManager="*uid://csw43ien2h02m"
+SfxManager="*uid://bfu048jln51bo"
+SceneLoader="*uid://d34fnf11slki6"
+MenuManager="*uid://b5au4pbbcgf1d"
 
 [display]
 
