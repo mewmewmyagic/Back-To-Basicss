@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cphrcwjo15pkr"]
 
 [ext_resource type="Script" uid="uid://c6fvprnefthnk" path="res://Scenes/Spike/spike.gd" id="1_fl42r"]
-[ext_resource type="Texture2D" uid="uid://bbkn3i21rn1um" path="res://images.png" id="2_5hudh"]
 
-[node name="Spike" type="Node2D" unique_id=1277666001]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p4m60"]
+load_path = "res://.godot/imported/png-clipart-pixel-art-pirena-cursor-symmetry-monochrome.png-0144671036933f038af28f164416dfb7.ctex"
+
+[node name="Node2D" type="Area2D" unique_id=78802423]
 script = ExtResource("1_fl42r")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1006880328]
@@ -12,6 +14,6 @@ scale = Vector2(7.1874995, 8.843435)
 polygon = PackedVector2Array(0, 0, 1.3913045, 0, 1.3913045, 0, 0.69565225, -1.4134779, 0.69565225, -1.4134779, 0.69565225, -1.4134779)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1945306140]
-position = Vector2(0.1875022, -4.8125005)
-scale = Vector2(0.026006704, 0.030480983)
-texture = ExtResource("2_5hudh")
+position = Vector2(-7.1525574e-07, -5)
+scale = Vector2(0.013333333, 0.017777778)
+texture = SubResource("CompressedTexture2D_p4m60")

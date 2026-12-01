@@ -7,7 +7,7 @@ var active := false
 var speed := 1000
 
 func spawn(dir: Vector2) -> void:
-	rotate(dir.angle())
+	rotation = dir.angle() + PI / 2
 	velocity = dir * speed
 	active = true
 	visible = true
@@ -29,4 +29,13 @@ func _set_collision_enabled(enabled: bool) -> void:
 func _physics_process(delta: float) -> void:
 	var collision := move_and_collide(velocity * delta)
 	if collision != null:
-		despawn()
+		var collider := collision.get_collider()
+		
+		# Cek apakah benda yang ditabrak punya fungsi destroy()
+		if collider != null and collider.has_method("destroy"):
+			collider.destroy()
+		# (Opsional) Jika menabrak Spike/Duri yang punya fungsi die() atau mau langsung hapus
+		elif collider != null and collider.is_in_group("spike"):
+			collider.queue_free()
+			
+		despawn() # Peluru menghilang setelah menabrak

@@ -33,7 +33,7 @@ func _on_music_changed(value: float) -> void:
 	music_val_label.text = str(int(value * 100))
 
 func _on_sfx_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(value))
+	AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(value * 0.1))
 	sfx_val_label.text = str(int(value * 100))
 	
 func back_button_pressed() -> void:

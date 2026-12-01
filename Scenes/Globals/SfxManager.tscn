@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bfu048jln51bo"]
 
 [ext_resource type="Script" uid="uid://3x6tv7wub4fh" path="res://Scenes/Globals/sfx_manager.gd" id="1_uwy6k"]
+[ext_resource type="AudioStream" uid="uid://do2jhcmq7rjgy" path="res://Sound/SoundEffects/gallop_sfx.mp3" id="2_d3sl6"]
 
 [node name="SfxManager" type="Node" unique_id=719105147]
 script = ExtResource("1_uwy6k")
+sounds = Dictionary[String, AudioStream]({
+"GallopSfx": ExtResource("2_d3sl6")
+})

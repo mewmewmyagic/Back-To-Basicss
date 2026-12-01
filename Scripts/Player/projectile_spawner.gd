@@ -3,6 +3,7 @@ extends Marker2D
 @export var projectile: PackedScene
 @export var pool_size: int = 50
 @export var fire_delay := 0.5  # seconds between shots
+@export var player: Chariot
 #@export var gun_shot_sound: AudioStreamPlayer
 
 var pool: Array[Projectile]
@@ -17,8 +18,9 @@ func _ready() -> void:
 		pool.push_back(bullet)
 
 func _process(delta: float) -> void:
+	look_at(get_global_mouse_position())
 	cooldown -= delta
-	if Input.is_action_pressed("Left Mouse") and cooldown <= 0.0:
+	if Input.is_action_pressed("Left Mouse") and cooldown <= 0.0 and player.enabled and player.started:
 		cooldown = fire_delay
 		_fire()
 
@@ -34,6 +36,6 @@ func _fire() -> void:
 		pool.push_back(bullet)
 	
 	bullet.global_position = global_position
-	bullet.spawn(Vector2.UP.rotated(global_rotation))
+	bullet.spawn(Vector2.RIGHT.rotated(global_rotation))
 	#gun_shot_sound.pitch_scale = randf_range(1.9, 2.1)
 	#gun_shot_sound.play()

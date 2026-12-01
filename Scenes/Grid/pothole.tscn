@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dm2wojy1uxh4v"]
+
+[ext_resource type="Script" uid="uid://c6fvprnefthnk" path="res://Scenes/Spike/spike.gd" id="1_5gtw4"]
+[ext_resource type="Texture2D" uid="uid://b62ijig0dgd6o" path="res://Sprites/Pothole.png" id="1_84n6r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_crx7y"]
+radius = 7.0
+
+[node name="Pothole" type="Area2D" unique_id=261142355]
+script = ExtResource("1_5gtw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=418467469]
+shape = SubResource("CircleShape2D_crx7y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1208277859]
+texture_filter = 1
+texture = ExtResource("1_84n6r")

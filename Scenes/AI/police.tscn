@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cyfnije0ac56q"]
+
+[ext_resource type="Script" uid="uid://b8uu3l50vupn8" path="res://Scenes/AI/police.gd" id="1_1vg6d"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_crx7y"]
+radius = 5.0
+height = 26.0
+
+[node name="Node2D" type="CharacterBody2D" unique_id=1429186935]
+script = ExtResource("1_1vg6d")
+speed = 360.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=974232867]
+shape = SubResource("CapsuleShape2D_crx7y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=183437359]

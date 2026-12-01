@@ -15,10 +15,15 @@ func _ready() -> void:
 			
 func play(sfx_name: String):
 	if not sounds.has(sfx_name):
-		push_error("sound effect '%s' doesnt exist", % afx_name)
+		push_error("sound effect '%s' doesnt exist", % sfx_name)
 		return
 	for p in players:
 		if not p.playing:
 			p.stream = sounds[sfx_name]
 			p.pitch_scale = randf_range(0.9, 1.1)
 			p.play()
+	
+func stop_bus() -> void:
+	for player in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		if player.bus == audio_bus:
+			player.stop()

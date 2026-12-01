@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnmte2sruotwh"]
+
+[ext_resource type="Script" uid="uid://ih7kbpy4760n" path="res://Scenes/Breakable Block/breakable.gd" id="1_ow7yo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sonhj"]
+size = Vector2(151, 159)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_3nd1h"]
+load_path = "res://.godot/imported/images.png-b603883770f213c0c175102e3045df3b.ctex"
+
+[node name="Breakable" type="StaticBody2D" unique_id=624862224]
+script = ExtResource("1_ow7yo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=777099024]
+position = Vector2(-2.5, -0.5)
+shape = SubResource("RectangleShape2D_sonhj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1615003516]
+position = Vector2(-1.0000076, -0.99998856)
+scale = Vector2(0.95703125, 1.0023438)
+texture = SubResource("CompressedTexture2D_3nd1h")

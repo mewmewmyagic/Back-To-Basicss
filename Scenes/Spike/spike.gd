@@ -1,5 +1,6 @@
 extends Area2D
 
+
 # Dipanggil saat node pertama kali masuk ke scene
 func _ready() -> void:
 	# Otomatis hubungkan signal tabrakan saat game mulai

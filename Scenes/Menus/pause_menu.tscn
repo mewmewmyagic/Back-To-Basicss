@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bv6cwlfnjyhhq"]
 
-[ext_resource type="Script" uid="uid://cf25efmel1a0o" path="res://SomeBS/Scripts/Menus/pause_menu.gd" id="1_as6yf"]
+[ext_resource type="Script" uid="uid://cf25efmel1a0o" path="res://Scenes/Menus/pause_menu.gd" id="1_as6yf"]
 
 [node name="PauseMenu" type="Control" unique_id=137189048 node_paths=PackedStringArray("resume_button", "settings_button", "main_menu_button")]
 layout_mode = 3
@@ -13,6 +13,7 @@ script = ExtResource("1_as6yf")
 resume_button = NodePath("CenterContainer/VBoxContainer/Resume")
 settings_button = NodePath("CenterContainer/VBoxContainer/Settings")
 main_menu_button = NodePath("CenterContainer/VBoxContainer/MainMenu")
+main_menu = "uid://gw48ulsevkoy"
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=108068415]
 layout_mode = 1
